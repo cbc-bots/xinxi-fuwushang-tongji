@@ -1,5 +1,7 @@
 # 信息服务商统计
 
+**[郑州联通知识库](knowledge/README.md)** · [2026-12-23 小红书调查](knowledge/2026-12-23/README.md) · [分项报价](knowledge/2026-12-23/quotes.csv)
+
 收集郑州家庭宽带渠道报价，比较首年开支，记录运营商活动条款和公开讨论中的消费顾虑。
 
 ## 2026 年 12 月 23 日郑州样本
@@ -37,6 +39,6 @@ python -X utf8 scripts/mobile.py
 
 - [RSSHub](https://github.com/DIYgod/RSSHub) 与 [FeedMCP](https://github.com/FeedMCP/feedmcp) 可通过 npm install --ignore-scripts 安装。npm run forum 统计上述单帖的回复数。试跑使用旧版 RSSHub 1.0.0，含过时依赖，未开放服务端口。FeedMCP 仅核对抖音接口说明，付费搜索未启用。
 - [changedetection.io](https://github.com/dgtlmoon/changedetection.io) 可用 python -m pip install changedetection.io==0.71.5 安装，确保命令在 PATH 中，再执行 ./scripts/watch.ps1 单次检查。比价页取得快照，河南移动官网遇到 TLS 兼容问题，可用 mobile.py 直接读取。本机代理的特定域名例外没有随仓库分发。
-- [小红书 MCP v2.8.1](https://github.com/xpzouying/xiaohongshu-mcp/releases/tag/v2.8.1) 的 Windows 登录及服务程序分别以 login.exe、mcp.exe 放到 scripts 后，可用 xhs-login.cmd 和 xhs-start.cmd。试跑时服务健康检查通过，登录状态请求超时，未获取笔记。
+- [小红书 MCP v2.8.1](https://github.com/xpzouying/xiaohongshu-mcp/releases/tag/v2.8.1) 的 Windows 登录及服务程序分别以 login.exe、mcp.exe 放到 scripts 后，可用 xhs-login.cmd 和 xhs-start.cmd。首轮登录检查超时，12 月 23 日第二轮扫码成功，检索成果已归档到知识库。
 
 仅按需手动运行，未设置定时任务。平台接入需遵守对应服务条款。请勿提交账号凭据、运行日志或浏览器数据。
