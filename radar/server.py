@@ -8,7 +8,7 @@ def load_environment():
    os.environ.setdefault(key.strip(),value.strip().strip('"\''))
 load_environment()
 import channels
-import csv,json,re,subprocess,time,threading,urllib.request as http,webbrowser,sys
+import csv,hashlib,json,re,subprocess,time,threading,urllib.request as http,webbrowser,sys
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
@@ -33,7 +33,21 @@ history.sort(key=lambda x:x['date'],reverse=True)
 prices=[ad(r[1],r[3],r[6],r[7],r[10],r[9],r[0]) for r in rows('ads.csv')]
 history=history[:2]+prices[:1]+history[2:3]+prices[1:2]+history[3:]+prices[2:]
 history[3:3]=channels.official()[:1]
+def douyin_history():
+ path=root/'data'/'douyin.csv'
+ if not path.is_file():return []
+ out=[]
+ for row in rows('douyin.csv'):
+  if len(row)<9:continue
+  d,t,a,like,comment,share,collect,area,kw=[str(v).strip() for v in row[:9]]
+  if not t:continue
+  out.append(dict(id='dy-'+hashlib.sha256((t+a).encode('utf-8')).hexdigest()[:16],title=t,src='抖音',tag='短视频文案',date=d,
+   url='https://www.douyin.com/search/'+quote(kw or t[:20]),
+   info=f'互动 点赞 {like}　评论 {comment}　分享 {share}　收藏 {collect}　账号 {a}　地域 {area}　监测关键词 {kw}',
+   metrics=dict(likes=like,comments=comment,shares=share,collects=collect),author=a,area=area,query=kw))
+ return out
 history.extend(channels.official()[1:])
+history=douyin_history()+history
 def topic_of(title):
  t=str(title or '')
  if t.startswith('河南移动宽带 ·'):return '宽带装机'
@@ -44,9 +58,13 @@ def topic_of(title):
  return '其他话题'
 def norm_item(x,q='',collected=''):
  sim=bool(x.get('sim',False))
- return dict(id=str(x.get('id','')),title=str(x.get('title','')),src=str(x.get('src','')),tag=str(x.get('tag','')),
+ item=dict(id=str(x.get('id','')),title=str(x.get('title','')),src=str(x.get('src','')),tag=str(x.get('tag','')),
   date=str(x.get('date','') or ''),url=str(x.get('url','') or ''),info=str(x.get('info','') or ''),summary=str(x.get('info','') or ''),
   topic=topic_of(x.get('title','')),sim=sim,isDemo=sim,collectedAt=collected or x.get('collectedAt') or '',query=q or x.get('query',''))
+ if x.get('metrics'):item['metrics']=dict(x['metrics'])
+ if x.get('author'):item['author']=str(x['author'])
+ if x.get('area'):item['area']=str(x['area'])
+ return item
 feed_lock=threading.Lock()
 feed_store={}
 recent_searches=[]
