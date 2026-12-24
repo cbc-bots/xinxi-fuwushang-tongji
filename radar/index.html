@@ -34,7 +34,7 @@ header>div{height:60px}main{padding:16px 0}.hero{padding:17px 28px}form{margin:1
 <div class="flex"><h1>舆情监测台</h1><span class="state" id="state">等待搜索</span></div>
 <form id="form"><select id="source" aria-label="搜索来源"><option value="all">全部来源</option><option value="xhs">小红书</option><option value="official">运营商官网</option><option value="ads">渠道报价</option><option value="dy">抖音</option></select><input id="q" required maxlength="60" value="郑州宽带" aria-label="搜索关键词" placeholder="输入关键词"><button id="go" class="primary"></button></form>
 <div class="hot"><span>快捷搜索</span></div><div class="links flex"><a href="https://www.ha.10086.cn/shop/bandReserve/disIndex" target="_blank" rel="noreferrer"><i data-lucide="landmark"></i>河南移动官网</a><a id="dyLink" target="_blank" rel="noreferrer"><i data-lucide="external-link"></i>抖音站内搜索</a><span id="dyHint"></span></div><div id="status"></div></section>
-<div class="layout"><section class="panel"><div class="toolbar flex"><h2 id="heading"></h2><span id="note" class="muted"></span><label class="demo right"><input type="checkbox" id="demo" checked>显示模拟</label><button class="border" id="search"><i data-lucide="list-filter"></i>筛选</button><button class="border" id="download"><i data-lucide="download"></i>导出</button></div><div id="tabs" class="tabs"></div><input class="hidden" id="filter" placeholder="在列表中筛选标题、主题或关键词"><div id="list" tabindex="0" aria-label="可滚动的搜索结果"></div><div class="pager flex muted" id="pager"></div></section>
+<div class="layout"><section class="panel"><div class="toolbar flex"><h2 id="heading"></h2><span id="note" class="muted"></span><label class="demo right hidden" style="display:none"><input type="checkbox" id="demo">显示模拟</label><button class="border" id="search"><i data-lucide="list-filter"></i>筛选</button><button class="border" id="download"><i data-lucide="download"></i>导出</button></div><div id="tabs" class="tabs"></div><input class="hidden" id="filter" placeholder="在列表中筛选标题、主题或关键词"><div id="list" tabindex="0" aria-label="可滚动的搜索结果"></div><div class="pager flex muted" id="pager"></div></section>
 <aside><div class="panel side"><h2><i data-lucide="chart-pie"></i>主题分布</h2><div id="chart"></div></div><div class="panel side"><h2><i data-lucide="flame"></i>高频关键词</h2><div id="words"></div></div></aside></div></main><dialog id="modal"></dialog>
 <script>
 const $=id=>document.getElementById(id),icon=name=>'<i data-lucide="'+name+'"></i>',esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -65,7 +65,7 @@ const examples=[
  ['联通','高新区联通宽带投诉，预约维修等多久？','用户反馈装维预约时间不明确，期望收到进度通知。','郑州联通 · 宽带投诉与报修进度查询','用户可查询故障受理状态及上门预约时间。'],
  ['电信','管城区电信企业宽带，办公室搬迁能否移机？','行政人员关注新楼宇端口和停机时间。','河南电信 · 郑州企业宽带移机申请','企业搬迁前需确认新地址光纤资源与施工窗口。']
 ].flatMap(([brand,t,a,u,b],i)=>[0,1].map(j=>({id:'simulation-'+i+'-'+j,src:j?'运营商官网':'抖音',title:j?u:t,info:'虚构演示，仅用于测试界面。'+(j?b:a),tag:'模拟数据',sim:true,date:'',keys:'郑州 河南 '+brand+' 宽带 '+t+u+a+b})))
-$('demo').checked=localStorage.demo!=='off'
+$('demo').checked=false
 $('demo').onchange=()=>{localStorage.demo=$('demo').checked?'on':'off';page=1;render()}
 let context=null
 function mix(rows){
@@ -91,14 +91,14 @@ let f=$('filter').value.trim().toLowerCase()
 data=data.filter(x=>(x.title+x.info+x.tag+(x.keys||'')+category(x.title)).toLowerCase().includes(f))
 visible=data.filter(x=>tab==='全部'||x.src===tab)
 $('heading').innerHTML=icon('list')+(mode?names[mode]:'搜索结果')
-$('note').textContent=mode===2?past.length+' 次搜索':(live===null&&!mode?'知识库':'当前列表')+' · 模拟 '+visible.filter(x=>x.sim).length+' 条'
+$('note').textContent=mode===2?past.length+' 次搜索':(live===null&&!mode?'知识库快照':'实时监测列表')
 $('tabs').innerHTML=sources.map((s,i)=>'<button class="'+(tab===s?'on':'')+'" onclick="tab=sources['+i+'];page=1;render()">'+s+'<b>'+data.filter(x=>!i||x.src===s).length+'</b></button>').join('')+(!mode&&live!==null?'<button class="right" onclick="back()">知识库</button>':'')
 for(let k of ['tabs','pager','search','download'])$(k).classList.toggle('hidden',mode===2)
 $('download').disabled=!visible.length
 page=Math.min(page,Math.max(1,Math.ceil(visible.length/10)));let start=(page-1)*10
 $('list').innerHTML=(mode===2?past.map((h,i)=>'<button class="item" style="width:100%" onclick="restore('+i+')">'+icon('history')+esc(h.q)+'<span class="right muted">'+h.time+' · '+h.rows.length+' 条</span></button>'):visible.slice(start,start+10).map((x,j)=>{
 let i=start+j
-return '<div class="item" onclick="detail('+i+')"><div class="badge '+(x.src==='小红书'?'">小红书':x.src==='运营商官网'?'official">'+icon('landmark'):x.src==='抖音'?'dy">'+icon('music-2'):'web">'+icon('globe'))+'</div><div><h3>'+esc(x.title)+'</h3><div class="meta"><span>'+x.src+'</span><span>'+esc(x.sim?'虚构场景':x.date||x.at||'日期未标注')+'</span><span class="'+(x.sim?'mock':'')+'">'+x.tag+'</span><b class="tag">'+category(x.title)+'</b></div></div><button title="收藏或取消收藏" class="mark right '+(saved[x.id]?'active':'')+'" onclick="event.stopPropagation();mark('+i+')">'+icon('bookmark')+'</button></div>'
+return '<div class="item" onclick="detail('+i+')"><div class="badge '+(x.src==='小红书'?'">小红书':x.src==='运营商官网'?'official">'+icon('landmark'):x.src==='抖音'?'dy">'+icon('music-2'):'web">'+icon('globe'))+'</div><div><h3>'+esc(x.title)+'</h3><div class="meta"><span>'+x.src+'</span><span>'+esc(x.date||x.at||'实时采集')+'</span><span class="'+(x.sim?'mock':'')+'">'+x.tag+'</span><b class="tag">'+category(x.title)+'</b></div></div><button title="收藏或取消收藏" class="mark right '+(saved[x.id]?'active':'')+'" onclick="event.stopPropagation();mark('+i+')">'+icon('bookmark')+'</button></div>'
 })).join('')||'<div class="empty">'+(busy&&!mode?'正在检索，请稍候…':mode===2?'暂无搜索历史':mode===1?'暂无匹配的收藏':tab==='抖音'?'本轮没有抖音数据，可点击上方「抖音站内搜索」':'暂无匹配结果，请调整关键词或来源')+'</div>'
 $('pager').innerHTML='共 '+visible.length+' 条<button class="right border" '+(page===1?'disabled':'')+' onclick="flip(-1)">上一页</button>'+page+' / '+Math.max(1,Math.ceil(visible.length/10))+'<button class="border" '+(start+10>=visible.length?'disabled':'')+' onclick="flip(1)">下一页</button>'
 let stats={},words={},n=visible.length
@@ -112,10 +112,10 @@ lucide.createIcons()
 function choose(btn){if(mode===2)return;$('filter').classList.remove('hidden');$('filter').value=btn.querySelector('span').textContent;page=1;render()}
 function flip(d){page+=d;render();$('list').scrollTop=0}
 function mark(i){let x=visible[i];if(saved[x.id])delete saved[x.id];else saved[x.id]=x;localStorage.saved=JSON.stringify(saved);render()}
-function detail(i){let x=visible[i];$('modal').innerHTML='<button class="right" onclick="this.closest(\'dialog\').close()">关闭 ×</button><h2>'+esc(x.title)+'</h2><p>'+x.src+' · '+x.tag+' · '+esc(x.date||x.at||'日期未标注')+'</p><p>'+esc(x.info)+'</p>'+(x.sim?'<p class="mock">模拟数据，无真实原帖或官方网站公告。</p>':'<p class="muted">广告和个人分享仅供参考，实际资费以运营商核实为准。</p><a target="_blank" rel="noreferrer" href="'+esc(x.url)+'">查看原始来源 ↗</a>');$('modal').showModal()}
+function detail(i){let x=visible[i];$('modal').innerHTML='<button class="right" onclick="this.closest(\'dialog\').close()">关闭 ×</button><h2>'+esc(x.title)+'</h2><p>'+x.src+' · '+x.tag+' · '+esc(x.date||x.at||'实时采集')+'</p><p>'+esc(x.info)+'</p><p class="muted">广告和个人分享仅供参考，实际资费以运营商核实为准。</p><a target="_blank" rel="noreferrer" href="'+esc(x.url)+'">查看原始来源 ↗</a>';$('modal').showModal()}
 $('filter').oninput=()=>{page=1;render()}
 $('search').onclick=()=>{$('filter').classList.toggle('hidden');$('filter').value='';$('filter').focus();page=1;render()}
-$('download').onclick=()=>{let rows=[['标题','来源','日期','证据','说明','链接'],...visible.map(x=>[x.title,x.src,x.date||x.at,x.tag,x.info,x.url||'模拟无链接'])],a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(s=>'"'+String(s||'').replace(/^([=+@-])/,"'$1").replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv'}));a.download='郑州舆情.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+$('download').onclick=()=>{let rows=[['标题','来源','日期','证据','说明','链接'],...visible.map(x=>[x.title,x.src,x.date||x.at,x.tag,x.info,x.url||'-'])],a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(s=>'"'+String(s||'').replace(/^([=+@-])/,"'$1").replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv'}));a.download='郑州舆情.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 function ready(){busy=false;$('q').disabled=false;$('source').disabled=false;$('go').innerHTML=icon('search')+'开始实时搜索';lucide.createIcons()}
 function back(){context=null;seq++;live=null;$('status').textContent='';$('state').textContent='等待搜索';ready();view(0)}
 function restore(i){back();let h=past[i];live=h.rows;context=h;$('q').value=h.q;dyLink();$('source').value=h.source;$('state').textContent='历史回放';$('status').textContent=h.time+' · '+h.status;render()}
@@ -130,8 +130,7 @@ $('form').onsubmit=async e=>{
  if(busy){seq++;ready();$('state').textContent='已停止';$('status').textContent='已停止接收本轮结果';render();return}
  let q=$('q').value.trim(),source=$('source').value;if(!q)return
  dyLink()
- if(source==='dy'&&!paidReady&&$('demo').checked){seq++;context={source,q};live=[];view(0);$('state').textContent='模拟预览';$('status').textContent='当前仅展示抖音模拟数据，真实内容请使用抖音站内搜索。';return}
- if(source==='dy'&&!paidReady){$('status').textContent='已请求打开抖音站内搜索。当前列表保持原样，若未弹出请点击上方链接。';$('dyLink').click();return}
+ if(source==='dy'&&!paidReady){$('status').textContent='已请求打开抖音站内搜索。当前列表保持原样，可点击上方链接查看。';$('state').textContent='已打开抖音站内搜索';$('dyLink').click();return}
  if(source==='dy'&&!confirm('本次将调用 FeedMCP 抖音搜索，一页费用上限 0.03 美元，无结果也可能收费。继续吗？'))return
  let id=++seq, time=new Date().toLocaleString('zh-CN'),states={},keys=source==='all'?['xhs','official','ads']:[source]
  context={q,source};busy=true;$('q').disabled=true;$('source').disabled=true;live=[];$('state').textContent='搜索中';$('go').innerHTML=icon('square')+'停止搜索';view(0)
