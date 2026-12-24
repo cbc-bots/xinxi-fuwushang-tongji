@@ -1,0 +1,157 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>声澜 · 舆情监测平台</title><script src="/icons.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#192842;font:14px "Microsoft YaHei",sans-serif;--blue:#2064ef;--muted:#75849c;--line:#e8edf5}button,input,select{font:inherit;color:inherit;border:0;background:none;outline-color:var(--blue)}button,select,a{cursor:pointer}a{text-decoration:none;color:var(--blue)}button,a,.flex,header>div,nav,.logo,h2,.meta,.tabs{display:flex;align-items:center;gap:8px}button:hover,a:hover{color:var(--blue)}svg.lucide{width:17px;height:17px;stroke-width:1.85;flex:none}header{background:white;border-bottom:1px solid var(--line)}header>div,main{width:min(1360px,93%);margin:auto}header>div{height:70px}.logo{font-size:20px;font-weight:750;white-space:nowrap;letter-spacing:.4px}.logo svg{width:36px}.logo small{font-size:15px;font-weight:500;letter-spacing:0;color:#475671;border-left:1px solid #dbe2ed;padding-left:13px;margin-left:5px}nav{margin-left:5vw;gap:30px;height:100%}nav button{height:100%;color:#56657b;padding:0 4px;border-bottom:3px solid transparent;font-size:15px}nav .on,.tabs .on{border-color:var(--blue);color:var(--blue);font-weight:bold}.right{margin-left:auto}.avatar{border-radius:50%;background:#e4edff;color:#245ac7;padding:9px;font-weight:bold;font-size:13px}.org{margin-left:12px;padding-left:20px;border-left:1px solid #dde4ed}.muted,.meta{color:var(--muted);font-size:13px}main{padding:24px 0}.hero{isolation:isolate;position:relative;border-radius:16px;overflow:hidden;padding:28px 34px;background:linear-gradient(110deg,#eaf2ff,#e3efff 55%,#c7e1ff);border:1px solid #d6e6ff}.hero>svg{position:absolute;z-index:-1;right:0;bottom:0;height:100%;width:55%}h1{margin:0;font-size:26px;letter-spacing:1px;color:#122e5c}.state{display:flex;align-items:center;gap:6px;font-size:12px;color:#426080;margin-left:10px}.state:before{content:'';background:#10b68d;width:7px;height:7px;border-radius:50%;box-shadow:0 0 0 4px #17b99217}form{display:flex;width:68%;padding:5px;background:white;box-shadow:0 5px 16px #295aac13;border-radius:10px;margin:20px 0 16px;align-items:center;height:56px}form select{padding:0 8px;margin:0 12px;font-weight:500}form input{border-left:1px solid #dde4ef;padding:0 16px;min-width:0;flex:1;font-size:16px}form input:focus{outline:none}form:focus-within{box-shadow:0 0 0 2px #89b7ff}.primary{background:var(--blue);color:white!important;border-radius:7px;padding:0 22px;height:100%;font-weight:600;font-size:15px}.primary:hover{background:#124fd0}.hot{display:flex;gap:9px;align-items:center;flex-wrap:wrap;font-size:13px;color:#51688c}.hot button{background:#ffffffa6;border-radius:5px;padding:4px 10px;color:#405e8c}.hot button:hover{background:white;color:var(--blue)}.layout{display:grid;grid-template-columns:minmax(0,1fr) 315px;gap:20px;margin-top:20px;align-items:start}.panel{background:white;border:1px solid #e5ebf4;border-radius:13px;overflow:hidden}h2{font-size:17px;margin:0;gap:10px}h2 svg.lucide{color:var(--blue);width:20px;height:20px}.toolbar{padding:21px 24px 0;flex-wrap:wrap}.border{border:1px solid #dde5ef;padding:7px 12px;border-radius:7px;font-size:13px;color:#4a5c73;background:white}.tabs{padding:0 24px;gap:24px;border-bottom:1px solid var(--line);margin-top:8px}.tabs button{padding:13px 0;border-bottom:2px solid transparent;color:#65758e}.tabs b{font:12px Arial;padding:2px 6px;background:#f2f5f9;border-radius:5px}.tabs .on b{background:#eaf1ff}.item{display:flex;gap:14px;padding:19px 24px;border-bottom:1px solid var(--line);align-items:flex-start;cursor:pointer}.item:hover{background:#f8fbff}.badge{flex:none;background:#ff304c;color:white;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:11px;font-weight:700;letter-spacing:-.7px}.web{background:#e6f0ff;color:var(--blue)}.web svg.lucide{width:23px;height:23px}.item h3{margin:0 0 8px;font-size:16px;font-weight:600;line-height:1.5;overflow-wrap:anywhere}.item:hover h3{color:var(--blue)}.meta{gap:12px;flex-wrap:wrap;font-size:12px}.meta span+span{border-left:1px solid #e0e5ef;padding-left:12px}.tag{font-weight:500;font-size:12px;padding:3px 7px;border-radius:4px;background:#eef3ff;color:#416ccb}.mark{color:#98a7bd;padding:4px}.mark.active{color:#f2a11b}.active svg{fill:currentColor}.side{padding:22px;margin-bottom:18px}.ring{width:132px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;margin:22px auto}.ring div{background:white;border-radius:50%;width:100px;height:100px;display:grid;place-content:center;text-align:center;gap:3px}.ring strong{font:700 29px Arial}.legend{display:flex;align-items:center;gap:9px;margin-top:13px;font-size:13px}.dot{width:9px;height:9px;border-radius:3px}.bar{background:#edf2fc;height:6px;border-radius:6px;flex:1}.bar div{height:100%;background:#6899ff;border-radius:6px}.word{width:100%;padding:0;margin-top:17px}.word span{width:68px;text-align:left}.word b,.legend b{font:600 14px Arial}.word b{width:22px}.word i{font:bold 13px Arial;color:#98a7bd;width:16px}.word:nth-child(-n+4) i{color:#f27a47}#status{line-height:1.8;font-size:13px;color:#445d88}.pager{padding:15px 24px}dialog{border:0;width:min(500px,92vw);padding:26px;border-radius:15px;color:inherit}dialog::backdrop{background:#14294d55}dialog p{line-height:1.9;color:#50637f;overflow-wrap:anywhere}#filter{padding:12px 24px;background:#f6f9ff;width:100%}.hidden{display:none!important}.empty{text-align:center;padding:60px 20px;color:#748398}button:disabled{opacity:.5;cursor:default}
+@media(max-width:1050px){.layout{grid-template-columns:minmax(0,1fr) 264px}nav{gap:12px;margin-left:18px}form{width:80%}.logo small,.org{display:none}}@media(max-width:800px){.layout{display:block}aside{margin-top:16px}.hero{padding:20px}.hero>svg{opacity:.35}form{width:100%}nav button{font-size:13px}nav button svg,.avatar,header a span{display:none}.logo{font-size:16px}nav{margin-left:auto;gap:6px}header>div{height:58px}.item,.toolbar{padding:16px}.toolbar{padding-bottom:0}.tabs{padding:0 15px;gap:16px}.primary{padding:0 10px;font-size:13px}form select{padding:0;margin:0 4px;font-size:12px}form input{padding:0 7px;font-size:14px}.primary svg,.hot>span{display:none}h1{font-size:22px}.hot{gap:4px}.hot button{font-size:12px;padding:4px}.meta{gap:6px}.meta span+span{padding-left:5px}header a{margin-left:0!important}.badge{width:32px;height:32px;font-size:10px}.item{gap:10px}.toolbar .muted{display:none}.item h3{font-size:14px}.tabs{gap:10px;font-size:12px}.tabs button{gap:3px}.tabs b{padding:2px 3px}}
+.tabs{flex-wrap:wrap;gap:14px}.tabs button{white-space:nowrap}.dy{background:#182136}.official{color:#008b79;background:#dcf8f1}.links{margin-top:14px;font-size:13px;gap:16px;flex-wrap:wrap}.links a{gap:4px}.links span{color:#506687;background:#eaf2ffdb}#status{margin-top:6px;overflow-wrap:anywhere}#status:not(:empty){background:#ffffffb8;padding:6px;border-radius:6px}@media(max-width:760px){.tabs{gap:6px}.tabs button{padding:8px 0}.links{gap:8px}.links span{width:100%}}
+
+html,body{height:100%;overflow:hidden}
+body,main,.layout>.panel{display:flex;flex-direction:column}
+header,.hero,.toolbar,.tabs,.pager,#filter{flex:none}
+main,.layout,#list{flex:1;min-height:0}
+.layout{align-items:stretch}
+.layout>.panel,aside{min-height:0;min-width:0}
+#list{overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+#list,aside{scrollbar-width:thin;scrollbar-color:#c6d4ec transparent}
+aside{overflow:auto;overscroll-behavior:contain}
+.pager{border-top:1px solid var(--line);padding:10px 20px}
+.demo{display:flex;align-items:center;gap:5px;font-size:13px;cursor:pointer;color:#596b86}
+.demo input{accent-color:var(--blue);cursor:pointer;width:15px;height:15px;margin:0}
+.meta .mock,.mock{background:#fff2dd;color:#985107;border-radius:4px;padding:2px 6px;border:none;font-size:12px}
+#status:not(:empty){margin-bottom:0}
+#list .item{width:100%;text-align:left}
+.side{margin-bottom:12px;padding:17px 20px}.side:last-child{margin-bottom:0}
+@media(max-height:950px){
+header>div{height:60px}main{padding:16px 0}.hero{padding:17px 28px}form{margin:12px 0;height:50px}
+.layout{margin-top:16px}.links{margin-top:10px}.toolbar{padding-top:14px}.tabs{margin-top:3px}
+.ring{width:110px;margin:14px auto}.ring div{width:85px;height:85px}.legend{margin-top:9px}.word{margin-top:11px}
+}
+@media(max-width:800px){.layout{display:flex}.layout>.panel{width:100%}aside{display:none}.toolbar{gap:6px}.demo{font-size:12px}.hero{padding:13px}#note{display:none}.toolbar .border{padding:6px}.tabs{flex-wrap:nowrap;overflow:auto;white-space:nowrap}.tabs button{flex:none}.links span{display:none}.hot{flex-wrap:nowrap;overflow:auto}.hot button{white-space:nowrap}.pager{padding:8px;font-size:12px}.pager button{padding:5px}.toolbar h2{font-size:15px}.toolbar h2 svg{display:none}}
+@media(max-height:760px){.hero{padding:12px 18px}.hero h1{font-size:20px}form{height:44px;margin:9px 0}.links{margin-top:6px}.toolbar{padding-top:9px}.tabs button{padding:9px 0}.ring{width:84px;margin:8px auto}.ring div{width:66px;height:66px}.ring strong{font-size:21px}.legend,.word{margin-top:7px}.side{padding:12px}.layout{margin-top:10px}main{padding:10px 0}}
+@media(max-height:600px){.hot,.links,.hero>.flex{display:none}.hero{padding:3px 12px}header>div{height:42px}}
+</style>
+<body><header><div><div class="logo"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#2267f6"/><path d="M7 21h5l4-11 6 21 4-15 3 5h4" stroke="white" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>声澜<small>舆情监测平台</small></div><nav id="nav"></nav><a class="right muted" href="https://github.com/cbc-bots/xinxi-fuwushang-tongji/tree/main/knowledge" target="_blank"><i data-lucide="book-open"></i><span>知识库</span></a><div class="org flex">郑州联通</div><div class="avatar">郑</div></div></header>
+<main><section class="hero"><svg id="art" viewBox="0 0 650 220" preserveAspectRatio="none"></svg>
+<div class="flex"><h1>舆情监测台</h1><span class="state" id="state">等待搜索</span></div>
+<form id="form"><select id="source" aria-label="搜索来源"><option value="all">全部来源</option><option value="xhs">小红书</option><option value="official">运营商官网</option><option value="ads">渠道报价</option><option value="dy">抖音</option></select><input id="q" required maxlength="60" value="郑州宽带" aria-label="搜索关键词" placeholder="输入关键词"><button id="go" class="primary"></button></form>
+<div class="hot"><span>快捷搜索</span></div><div class="links flex"><a href="https://www.ha.10086.cn/shop/bandReserve/disIndex" target="_blank" rel="noreferrer"><i data-lucide="landmark"></i>河南移动官网</a><a id="dyLink" target="_blank" rel="noreferrer"><i data-lucide="external-link"></i>抖音站内搜索</a><span id="dyHint"></span></div><div id="status"></div></section>
+<div class="layout"><section class="panel"><div class="toolbar flex"><h2 id="heading"></h2><span id="note" class="muted"></span><label class="demo right"><input type="checkbox" id="demo" checked>显示模拟</label><button class="border" id="search"><i data-lucide="list-filter"></i>筛选</button><button class="border" id="download"><i data-lucide="download"></i>导出</button></div><div id="tabs" class="tabs"></div><input class="hidden" id="filter" placeholder="在列表中筛选标题、主题或关键词"><div id="list" tabindex="0" aria-label="可滚动的搜索结果"></div><div class="pager flex muted" id="pager"></div></section>
+<aside><div class="panel side"><h2><i data-lucide="chart-pie"></i>主题分布</h2><div id="chart"></div></div><div class="panel side"><h2><i data-lucide="flame"></i>高频关键词</h2><div id="words"></div></div></aside></div></main><dialog id="modal"></dialog>
+<script>
+const $=id=>document.getElementById(id),icon=name=>'<i data-lucide="'+name+'"></i>',esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+let art='<defs><pattern id="w" width="6" height="7" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="white" opacity=".36"/></pattern><linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".6" stop-color="white"/></linearGradient><mask id="m"><rect width="650" height="220" fill="url(#fade)"/></mask></defs><g mask="url(#m)">'
+for(let r of [62,100,140,184,234])art+='<circle cx="460" cy="159" r="'+r+'" fill="none" stroke="white" stroke-width="1.5" opacity=".75"/>'
+for(let j=0;j<2;j++)for(let i=0;i<34;i++){
+let x=i*21+j*9,y=105+j*40+Math.sin(i*6.8+3*j)*20+Math.sin(i*32)*31,w=12+i%5*3
+art+='<g fill="'+(j?'#83b6ff':'#accfff')+'"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="180"/><rect x="'+x+'" y="'+y+'" width="'+w+'" height="180" fill="url(#w)"/><rect x="'+x+'" y="'+y+'" width="4" height="180" fill="#4c90ee" opacity=".31"/></g>'}
+art+='<g transform="translate(460 32)"><path d="M-31 173Q-11 106 -15 20Q0 -9 15 20Q11 106 31 173Z" fill="#629ff8"/><path d="M-17 173Q-4 88 -9 16L1 5V173" fill="#a2ceff"/>'
+for(let i=0;i<33;i++){let y=15+i*4.8,w=14+14*(i/32)**3;art+='<path d="M-'+w+' '+y+'q'+w+' 5 '+2*w+' 0" stroke="white" opacity=".7" fill="none"/>'}
+art+='</g><path d="M274 201 Q356 122 441 201Z" fill="#84b8ff" stroke="#fff" stroke-width="3"/>'
+for(let i=0;i<12;i++)art+='<path d="M'+(283+i*13)+' 200 Q355 131 432 201" fill="none" stroke="white" opacity=".65"/>'
+for(let i=0;i<26;i++)art+='<path d="M0 '+(136+i*4)+' Q180 '+(250+i*2)+' 350 '+(203+i)+' T680 '+(118+i*5)+'" fill="none" stroke="'+(i%2?'#fff':'#5399ff')+'" opacity=".64"/>'
+for(let [x,y] of [[460,36],[326,93],[575,71],[214,111]])art+='<circle cx="'+x+'" cy="'+y+'" r="13" fill="#357fff" opacity=".18"/><circle cx="'+x+'" cy="'+y+'" r="5" stroke="white" stroke-width="2" fill="#347dff"/>'
+$('art').innerHTML=art+'</g>'
+let archive=[],live=null,mode=0,tab='全部',page=1,visible=[],saved=JSON.parse(localStorage.saved||'{}'),past=JSON.parse(localStorage.past||'[]'),busy=false,seq=0
+const names=['实时监测','我的收藏','搜索历史'],sources=['全部','小红书','运营商官网','渠道报价','抖音'],colors=['#3476fa','#20beb8','#ffb14b','#9173f5','#a7b5cd']
+function category(t){if(t.startsWith('河南移动宽带 ·'))return '宽带装机';return /企业|商务|专线|写字楼|公司/.test(t)?'政企服务':/校园|大学|郑大/.test(t)?'校园市场':/融合|套餐|携转|流量|老号|降档|升级|号码/.test(t)?'融合与套餐':/宽带|单宽|装机|千兆|装网|租房|单宽/.test(t)?'宽带装机':'其他话题'}
+const examples=[
+ ['联通','金水区租房装宽带，69 元千兆合租划算吗？','合租用户关心副卡费用、退租移机与安装费。','郑州联通宽带 · 千兆融合新装说明','月租 69 元，含 150G 流量，需核实地址与新装资格。'],
+ ['移动','中原区移动宽带体验，晚高峰打游戏会卡吗？','用户对比 500M 和千兆在晚间的延迟。','河南移动 · 郑州宽带调测费优惠','新装宽带可申请调测费减免，设备需在退订时归还。'],
+ ['电信','郑东新区电信单宽带，租一年要花多少钱？','租户咨询 300M 纯宽带包年资费和光猫押金。','郑州电信 · 300M 单宽带包年活动','年费 490 元，初装费 100 元，首年合计 590 元。'],
+ ['联通','郑州联通老用户改套餐，号码可以保留吗？','老号用户询问宽带升级和套餐生效时间。','郑州联通 · 老用户宽带升级办理指南','存量客户可按地址查询千兆覆盖和合约到期时间。'],
+ ['广电','二七区广电宽带和手机卡一起办，信号怎么样？','家庭用户咨询室内覆盖与电视服务。','河南广电 · 家庭宽带与电视组合业务','办理前需确认小区网络和电视终端支持情况。'],
+ ['联通','郑州企业宽带如何选？直播工作室实测上行','企业关注上传速率、固定 IP 和故障处理时限。','郑州联通 · 企业宽带与专线受理说明','申请企业宽带需核实写字楼准入和上行需求。'],
+ ['移动','郑州携号转网，原来的移动宽带怎么办？','用户关注合约解除与设备退还。','河南移动 · 携号转网与宽带解绑提示','携转前可查询宽带绑定关系及合约剩余期限。'],
+ ['电信','郑州大学校园卡套餐，宿舍宽带怎么装？','学生咨询校园流量、宿舍覆盖和毕业销户。','郑州电信 · 校园宽带办理指南','校园套餐需核实学生身份和宿舍接入条件。'],
+ ['联通','高新区联通宽带投诉，预约维修等多久？','用户反馈装维预约时间不明确，期望收到进度通知。','郑州联通 · 宽带投诉与报修进度查询','用户可查询故障受理状态及上门预约时间。'],
+ ['电信','管城区电信企业宽带，办公室搬迁能否移机？','行政人员关注新楼宇端口和停机时间。','河南电信 · 郑州企业宽带移机申请','企业搬迁前需确认新地址光纤资源与施工窗口。']
+].flatMap(([brand,t,a,u,b],i)=>[0,1].map(j=>({id:'simulation-'+i+'-'+j,src:j?'运营商官网':'抖音',title:j?u:t,info:'虚构演示，仅用于测试界面。'+(j?b:a),tag:'模拟数据',sim:true,date:'',keys:'郑州 河南 '+brand+' 宽带 '+t+u+a+b})))
+$('demo').checked=localStorage.demo!=='off'
+$('demo').onchange=()=>{localStorage.demo=$('demo').checked?'on':'off';page=1;render()}
+let context=null
+function mix(rows){
+ let groups=sources.slice(1).map(src=>rows.filter(r=>r.src===src))
+ let official=groups[1],real=official.filter(x=>!x.sim),demo=official.filter(x=>x.sim);groups[1]=real.length&&demo.length?real.flatMap((x,i)=>[x,demo[i]].filter(Boolean)).concat(demo.slice(real.length)):official;return Array.from({length:Math.max(...groups.map(g=>g.length))},(_,i)=>groups.map(g=>g[i]).filter(Boolean)).flat()
+}
+function reset(){page=1;tab='全部';$('filter').value='';$('filter').classList.add('hidden')}
+function view(i){mode=i;reset();render()}
+let lastView=''
+function render(){
+let signature=[mode,tab,page,$('filter').value,seq,$('demo').checked].join('|')
+if(signature!==lastView)$('list').scrollTop=0
+lastView=signature
+$('nav').innerHTML=names.map((n,i)=>'<button class="'+(i===mode?'on':'')+'" onclick="view('+i+')">'+icon(['radio','bookmark','history'][i])+n+'</button>').join('')
+let data=mode===1?Object.values(saved).reverse():mode===2?past.flatMap(h=>h.rows):live??archive
+if(!mode&&$('demo').checked){
+ let {q,source}=context||{q:'',source:'all'}
+ let terms=q.replace(/郑州市?|河南省?|中国|官网|抖音/g,' ').replace(/联通|移动|电信|广电|宽带|套餐|企业|携号转网/g,' $& ').split(/\s+/).filter(Boolean)
+ data=mix(data.concat(examples.filter(x=>(source==='all'||source===(x.src==='抖音'?'dy':'official'))&&terms.every(t=>x.keys.toLowerCase().includes(t.toLowerCase())))))
+}
+if(!$('demo').checked)data=data.filter(x=>!x.sim)
+let f=$('filter').value.trim().toLowerCase()
+data=data.filter(x=>(x.title+x.info+x.tag+(x.keys||'')+category(x.title)).toLowerCase().includes(f))
+visible=data.filter(x=>tab==='全部'||x.src===tab)
+$('heading').innerHTML=icon('list')+(mode?names[mode]:'搜索结果')
+$('note').textContent=mode===2?past.length+' 次搜索':(live===null&&!mode?'知识库':'当前列表')+' · 模拟 '+visible.filter(x=>x.sim).length+' 条'
+$('tabs').innerHTML=sources.map((s,i)=>'<button class="'+(tab===s?'on':'')+'" onclick="tab=sources['+i+'];page=1;render()">'+s+'<b>'+data.filter(x=>!i||x.src===s).length+'</b></button>').join('')+(!mode&&live!==null?'<button class="right" onclick="back()">知识库</button>':'')
+for(let k of ['tabs','pager','search','download'])$(k).classList.toggle('hidden',mode===2)
+$('download').disabled=!visible.length
+page=Math.min(page,Math.max(1,Math.ceil(visible.length/10)));let start=(page-1)*10
+$('list').innerHTML=(mode===2?past.map((h,i)=>'<button class="item" style="width:100%" onclick="restore('+i+')">'+icon('history')+esc(h.q)+'<span class="right muted">'+h.time+' · '+h.rows.length+' 条</span></button>'):visible.slice(start,start+10).map((x,j)=>{
+let i=start+j
+return '<div class="item" onclick="detail('+i+')"><div class="badge '+(x.src==='小红书'?'">小红书':x.src==='运营商官网'?'official">'+icon('landmark'):x.src==='抖音'?'dy">'+icon('music-2'):'web">'+icon('globe'))+'</div><div><h3>'+esc(x.title)+'</h3><div class="meta"><span>'+x.src+'</span><span>'+esc(x.sim?'虚构场景':x.date||x.at||'日期未标注')+'</span><span class="'+(x.sim?'mock':'')+'">'+x.tag+'</span><b class="tag">'+category(x.title)+'</b></div></div><button title="收藏或取消收藏" class="mark right '+(saved[x.id]?'active':'')+'" onclick="event.stopPropagation();mark('+i+')">'+icon('bookmark')+'</button></div>'
+})).join('')||'<div class="empty">'+(busy&&!mode?'正在检索，请稍候…':mode===2?'暂无搜索历史':mode===1?'暂无匹配的收藏':tab==='抖音'?'本轮没有抖音数据，可点击上方「抖音站内搜索」':'暂无匹配结果，请调整关键词或来源')+'</div>'
+$('pager').innerHTML='共 '+visible.length+' 条<button class="right border" '+(page===1?'disabled':'')+' onclick="flip(-1)">上一页</button>'+page+' / '+Math.max(1,Math.ceil(visible.length/10))+'<button class="border" '+(start+10>=visible.length?'disabled':'')+' onclick="flip(1)">下一页</button>'
+let stats={},words={},n=visible.length
+for(let x of visible){let k=category(x.title);stats[k]=(stats[k]||0)+1;for(let w of ['宽带','联通','移动','电信','千兆','套餐','租房','单宽','融合','校园','安装','流量','5G','资费','广电','装机','携转','企业','1000M'])if(x.title.includes(w))words[w]=(words[w]||0)+1}
+let rank=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]),deg=0
+let slices=rank(stats).map(([k,v],i)=>colors[i]+' '+deg+'% '+(deg+=100*v/n)+'%')
+$('chart').innerHTML='<div class="ring" style="background:conic-gradient('+(slices.join(',')||'#eee,#eee')+')"><div><strong>'+n+'</strong><span class="muted">信息总量</span></div></div>'+rank(stats).map(([k,v],i)=>'<div class="legend"><i class="dot" style="background:'+colors[i]+'"></i>'+k+'<b class="right">'+v+'</b><span class="muted" style="width:49px;text-align:right">'+(100*v/n).toFixed(1)+'%</span></div>').join('')
+$('words').innerHTML=rank(words).slice(0,6).map(([w,v],i)=>'<button class="word" onclick="choose(this)"><i>'+(i+1)+'</i><span>'+w+'</span><div class="bar"><div style="width:'+100*v/rank(words)[0][1]+'%"></div></div><b>'+v+'</b></button>').join('')||'<p class="muted">暂无关键词</p>'
+lucide.createIcons()
+}
+function choose(btn){if(mode===2)return;$('filter').classList.remove('hidden');$('filter').value=btn.querySelector('span').textContent;page=1;render()}
+function flip(d){page+=d;render();$('list').scrollTop=0}
+function mark(i){let x=visible[i];if(saved[x.id])delete saved[x.id];else saved[x.id]=x;localStorage.saved=JSON.stringify(saved);render()}
+function detail(i){let x=visible[i];$('modal').innerHTML='<button class="right" onclick="this.closest(\'dialog\').close()">关闭 ×</button><h2>'+esc(x.title)+'</h2><p>'+x.src+' · '+x.tag+' · '+esc(x.date||x.at||'日期未标注')+'</p><p>'+esc(x.info)+'</p>'+(x.sim?'<p class="mock">模拟数据，无真实原帖或官方网站公告。</p>':'<p class="muted">广告和个人分享仅供参考，实际资费以运营商核实为准。</p><a target="_blank" rel="noreferrer" href="'+esc(x.url)+'">查看原始来源 ↗</a>');$('modal').showModal()}
+$('filter').oninput=()=>{page=1;render()}
+$('search').onclick=()=>{$('filter').classList.toggle('hidden');$('filter').value='';$('filter').focus();page=1;render()}
+$('download').onclick=()=>{let rows=[['标题','来源','日期','证据','说明','链接'],...visible.map(x=>[x.title,x.src,x.date||x.at,x.tag,x.info,x.url||'模拟无链接'])],a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(s=>'"'+String(s||'').replace(/^([=+@-])/,"'$1").replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv'}));a.download='郑州舆情.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function ready(){busy=false;$('q').disabled=false;$('source').disabled=false;$('go').innerHTML=icon('search')+'开始实时搜索';lucide.createIcons()}
+function back(){context=null;seq++;live=null;$('status').textContent='';$('state').textContent='等待搜索';ready();view(0)}
+function restore(i){back();let h=past[i];live=h.rows;context=h;$('q').value=h.q;dyLink();$('source').value=h.source;$('state').textContent='历史回放';$('status').textContent=h.time+' · '+h.status;render()}
+let paidReady=false
+function dyLink(){
+ $('dyLink').href='https://www.douyin.com/search/'+encodeURIComponent($('q').value.trim()||'郑州宽带')
+ $('dyHint').textContent=paidReady?'抖音付费接口仅单独搜索时启用':'抖音未配置接口，可跳转站内搜索'
+}
+$('q').oninput=dyLink;dyLink();fetch('/channels').then(r=>r.json()).then(r=>{paidReady=r.dy;dyLink()})
+$('form').onsubmit=async e=>{
+ e.preventDefault()
+ if(busy){seq++;ready();$('state').textContent='已停止';$('status').textContent='已停止接收本轮结果';render();return}
+ let q=$('q').value.trim(),source=$('source').value;if(!q)return
+ dyLink()
+ if(source==='dy'&&!paidReady&&$('demo').checked){seq++;context={source,q};live=[];view(0);$('state').textContent='模拟预览';$('status').textContent='当前仅展示抖音模拟数据，真实内容请使用抖音站内搜索。';return}
+ if(source==='dy'&&!paidReady){$('status').textContent='已请求打开抖音站内搜索。当前列表保持原样，若未弹出请点击上方链接。';$('dyLink').click();return}
+ if(source==='dy'&&!confirm('本次将调用 FeedMCP 抖音搜索，一页费用上限 0.03 美元，无结果也可能收费。继续吗？'))return
+ let id=++seq, time=new Date().toLocaleString('zh-CN'),states={},keys=source==='all'?['xhs','official','ads']:[source]
+ context={q,source};busy=true;$('q').disabled=true;$('source').disabled=true;live=[];$('state').textContent='搜索中';$('go').innerHTML=icon('square')+'停止搜索';view(0)
+ await Promise.all(keys.map(async k=>{
+ let name=({xhs:'小红书',official:'河南移动官网',ads:'渠道报价',dy:'抖音'})[k],show=()=>{$('status').textContent=q+' · 实时　'+Object.values(states).join('　·　')}
+ states[k]=name+'检索中…';show()
+ try{let r=await (await fetch('/search',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source:k,q,paid:k==='dy'})})).json()
+ if(id!==seq)return
+ if(r.error)throw Error(r.error)
+ states[k]=name+' '+r.items.length+' 条'
+ live.push(...r.items.map(x=>({...x,at:'采集于 '+time})));live.sort((a,b)=>a.src===b.src?0:a.src==='小红书'?-1:1)
+ }catch(err){if(id!==seq)return;states[k]=name+' · '+err.message}
+ show();render()
+ }))
+ if(id!==seq)return
+ $('state').textContent='搜索结束';past.unshift({q,rows:live,time,source,status:$('status').textContent});past=past.slice(0,15);ready();render();localStorage.past=JSON.stringify(past)
+}
+for(let term of ['郑州联通','郑州移动','郑州电信','携号转网','郑州企业宽带']){let b=document.createElement('button');b.textContent=term;b.onclick=()=>{if(!busy){$('q').value=term;$('form').requestSubmit()}};document.querySelector('.hot').append(b)}
+ready();render();fetch('/history').then(r=>r.json()).then(a=>{archive=a;render()}).catch(()=>$('status').textContent='请通过本地服务打开页面')
+</script></body></html>
+
+
+

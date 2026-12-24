@@ -1,0 +1,9 @@
+node_modules/
+__pycache__/
+bin/
+cookies.json
+*.log
+.env
+.env.*
+!.env.example
+preview-*.png
